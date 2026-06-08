@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESM Vision Strategy -- June 2 Meeting Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+       ============================================= */
+    :root {
+      --bg:           #f7f7f5;
+      --surface:      #ffffff;
+      --surface-muted:#f2f2ef;
+      --border:       #e2e2dc;
+      --text:         #1a1a18;
+      --text-muted:   #6b6b65;
+      --text-light:   #9b9b93;
+
+      /* Primary: deep teal */
+      --teal:         #1e6a6a;
+      --teal-light:   #e8f3f3;
+      --teal-mid:     #2a8080;
+
+      /* Accent: warm amber */
+      --amber:        #b06a00;
+      --amber-light:  #fdf3e3;
+      --amber-mid:    #c87d1a;
+
+      /* Status colors */
+      --green:        #2d6a4f;
+      --green-light:  #e9f5ee;
+      --green-border: #a8d5bc;
+
+      --amber-status: #7a4a00;
+      --amber-s-light:#fff7e6;
+      --amber-s-border:#e8c87a;
+
+      --blue:         #2c4a7c;
+      --blue-light:   #edf1f9;
+      --blue-border:  #9eb4d8;
+
+      /* Priority 4 muted state */
+      --muted-card:   #fafaf8;
+      --muted-border: #d8d8d0;
+      --muted-badge-bg: #e8e8e2;
+      --muted-badge-text: #6b6b65;
+
+      --shadow-sm:    0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:    0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-lg:    0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.05);
+
+      --radius:       10px;
+      --radius-sm:    6px;
+      --radius-badge: 4px;
+
+      --font:         'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* =============================================
+       LAYOUT SHELL
+       ============================================= */
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* =============================================
+       HEADER
+       ============================================= */
+    .page-header {
+      margin-bottom: 48px;
+    }
+
+    .header-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .header-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .header-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .header-context {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+      max-width: 680px;
+    }
+
+    .header-context strong {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* =============================================
+       SECTION LABELS
+       ============================================= */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* =============================================
+       PRIORITY GRID CONTROLS
+       ============================================= */
+    .grid-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .grid-controls .section-label {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .btn-toggle-all {
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid #b8d8d8;
+      border-radius: var(--radius-badge);
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-toggle-all:hover {
+      background: #d4eaea;
+      border-color: var(--teal-mid);
+    }
+
+    /* =============================================
+       PRIORITY GRID
+       ============================================= */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 640px) {
+      .priority-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =============================================
+       PRIORITY CARD
+       ============================================= */
+    .priority-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .priority-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .priority-card.expanded {
+      border-color: var(--teal-mid);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Priority 4 muted state */
+    .priority-card.card-pending {
+      background: var(--muted-card);
+      border-color: var(--muted-border);
+    }
+
+    .priority-card.card-pending.expanded {
+      border-color: #b0b0a8;
+    }
+
+    /* Card header (always visible, clickable) */
+    .card-header {
+      padding: 20px 22px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      user-select: none;
+      position: relative;
+    }
+
+    .card-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-pending .card-number {
+      color: var(--text-muted);
+      background: var(--muted-badge-bg);
+    }
+
+    .card-header-text {
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+
+    .card-pending .card-title {
+      color: var(--text-muted);
+    }
+
+    .card-teaser {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-chevron {
+      font-size: 1rem;
+      color: var(--text-light);
+      flex-shrink: 0;
+      margin-top: 3px;
+      transition: transform 0.25s;
+      line-height: 1;
+    }
+
+    .expanded .card-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius-badge);
+      padding: 2px 8px;
+      margin-top: 7px;
+    }
+
+    .badge-pending {
+      background: var(--amber-s-light);
+      color: var(--amber-status);
+      border: 1px solid var(--amber-s-border);
+    }
+
+    /* =============================================
+       CARD BODY (collapsible)
+       ============================================= */
+    .card-body {
+      display: none;
+      padding: 0 22px 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-pending .card-body {
+      border-top-color: var(--muted-border);
+    }
+
+    .expanded .card-body {
+      display: block;
+    }
+
+    /* =============================================
+       SUBSECTION BLOCKS
+       ============================================= */
+    .subsection {
+      margin-top: 18px;
+    }
+
+    .subsection-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .subsection-pip {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pip-green    { background: var(--green); }
+    .pip-amber    { background: var(--amber-mid); }
+    .pip-blue     { background: var(--blue); }
+    .pip-muted    { background: var(--text-light); }
+
+    .subsection-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .label-green  { color: var(--green); }
+    .label-amber  { color: var(--amber-status); }
+    .label-blue   { color: var(--blue); }
+    .label-muted  { color: var(--text-muted); }
+
+    .subsection-inner {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    .inner-green  { background: var(--green-light);  border: 1px solid var(--green-border); }
+    .inner-amber  { background: var(--amber-s-light); border: 1px solid var(--amber-s-border); }
+    .inner-blue   { background: var(--blue-light);   border: 1px solid var(--blue-border); }
+    .inner-muted  { background: var(--surface-muted); border: 1px solid var(--border); }
+
+    .subsection-inner ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .subsection-inner ul li {
+      padding: 3px 0 3px 16px;
+      position: relative;
+    }
+
+    .subsection-inner ul li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    /* Sub-question dividers within a card body */
+    .sub-question-divider {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 22px 0 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sub-question-divider:first-of-type {
+      margin-top: 18px;
+    }
+
+    /* =============================================
+       CROSS-CUTTING THEMES
+       ============================================= */
+    .themes-section {
+      margin-bottom: 48px;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .themes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theme-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .theme-card-body {
+      font-size: 0.875rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .page-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* =============================================
+       PRINT STYLES
+       ============================================= */
+    @media print {
+      body {
+        background: white;
+        font-size: 11pt;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 24pt 32pt;
+      }
+
+      .btn-toggle-all {
+        display: none;
+      }
+
+      .priority-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .card-body {
+        display: block !important;
+      }
+
+      .card-chevron {
+        display: none;
+      }
+
+      .priority-grid {
+        gap: 14pt;
+      }
+
+      .themes-grid {
+        gap: 10pt;
+      }
+
+      .header-context {
+        border-left: 2px solid var(--teal);
+      }
+
+      .page-footer {
+        font-size: 8pt;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="page-header">
+    <p class="header-eyebrow">Boston Chinese Evangelical Church &nbsp;|&nbsp; English Speaking Ministry</p>
+    <h1 class="header-title">Vision Strategy: Staff Diagnostic Summary</h1>
+    <p class="header-subtitle">Meeting held June 2, 2026 &nbsp;&middot;&nbsp; Follow-up: June 9, 2026</p>
+    <div class="header-context">
+      <strong>For church leadership:</strong> The ESM pastoral staff gathered on June 2 for a structured diagnostic conversation across four strategic priorities. This summary reflects what we heard from staff, where we see gaps, and what we believe needs to happen. Priority 4 (Cultivating Belonging) will be completed at the June 9 follow-up meeting.
+    </div>
+  </header>
+
+  <!-- ==================== PRIORITY GRID ==================== -->
+  <section class="priorities-section" aria-label="Four Strategic Priorities">
+
+    <div class="grid-controls">
+      <p class="section-label">Four Strategic Priorities</p>
+      <button class="btn-toggle-all" id="toggleAllBtn" aria-expanded="false">Expand All</button>
+    </div>
+
+    <div class="priority-grid" id="priorityGrid">
+
+      <!-- ---- PRIORITY 1 ---- -->
+      <div class="priority-card" id="card1" role="region" aria-labelledby="card1-title">
+        <div class="card-header" onclick="toggleCard('card1')" aria-expanded="false" aria-controls="card1-body" tabindex="0" onkeydown="handleKeyToggle(event, 'card1')">
+          <span class="card-number">Priority 1</span>
+          <div class="card-header-text">
+            <h2 class="card-title" id="card1-title">Raising Up Leaders</h2>
+            <p class="card-teaser">Growing new leaders and developing those already serving</p>
+          </div>
+          <span class="card-chevron" aria-hidden="true">&#8964;</span>
+        </div>
+        <div class="card-body" id="card1-body">
+
+          <p class="sub-question-divider">Emerging New Leaders</p>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-green"></span>
+              <span class="subsection-label label-green">What's Working</span>
+            </div>
+            <div class="subsection-inner inner-green">
+              <ul>
+                <li>A small number of genuinely new leaders have emerged from prior youth or college experience who had never held leadership roles before.</li>
+                <li>One clear example in the past year: a recent convert who got baptized and has begun helping with youth ministry and teaching.</li>
+                <li>LIT (Leaders in Training) has 13 participants dispersed, with a new middle school crop coming. A few adults joined children's ministry post-COVID who had never served anywhere before.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-amber"></span>
+              <span class="subsection-label label-amber">Gaps</span>
+            </div>
+            <div class="subsection-inner inner-amber">
+              <ul>
+                <li>Serving is not the same as leading. The group drew a clear distinction between people who show up and serve versus people who have leadership being actively cultivated in them.</li>
+                <li>The pool of available non-leaders varies by ministry context and is shaped significantly by the evangelism health of that ministry. Where evangelism is happening, new leaders emerge. Where ministries mostly receive already-formed Christians, the pipeline looks different.</li>
+                <li>Leaders who arrive with prior ministry experience from other contexts sometimes need a reorientation period before they can lead effectively here.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="sub-question-divider">Developing Existing Leaders</p>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-green"></span>
+              <span class="subsection-label label-green">What's Working</span>
+            </div>
+            <div class="subsection-inner inner-green">
+              <ul>
+                <li>Pioneer Discipleship (PD) has the most developed training infrastructure: a two-week front-load of approximately 40 sessions, ongoing reference through the summer, the Planning Team as a case-study model, and one-on-one mentors for youth leaders who serve.</li>
+                <li>Worship team development is ongoing, addressing presentation and worship mindset, not only musicianship. The Newton campus is also integrating youth into the worship team.</li>
+                <li>Training modules used across PD, Youth Ministry, College Ministry, and Adult Small Group Ministry share a common origin and have been adapted into each context.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-amber"></span>
+              <span class="subsection-label label-amber">Gaps</span>
+            </div>
+            <div class="subsection-inner inner-amber">
+              <ul>
+                <li>Time is the dominant gap: staff cannot carve out meaningful development time because they are already stretched executing current responsibilities.</li>
+                <li>The next opportunity is for existing trainers to begin training the people under them to train others, but for some that step is still further out.</li>
+                <li>Certain contexts may not have a strong value on sustainability and can tend toward burnout.</li>
+                <li>The longer a leader has been in place relative to their supervisor, the more relational investment is required before development conversations can take root.</li>
+                <li>No personalized development plans exist for individual staff or their lay leaders.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-blue"></span>
+              <span class="subsection-label label-blue">What Needs to Happen</span>
+            </div>
+            <div class="subsection-inner inner-blue">
+              <ul>
+                <li>Carve out dedicated time: you need a half-day block to think creatively. Less programming, more margin.</li>
+                <li>Build individual, customized leadership development plans for staff and key lay leaders.</li>
+                <li>Near term: have 1-2 people each take one training slot, and 1-2 begin owning a training they currently only receive.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- PRIORITY 2 ---- -->
+      <div class="priority-card" id="card2" role="region" aria-labelledby="card2-title">
+        <div class="card-header" onclick="toggleCard('card2')" aria-expanded="false" aria-controls="card2-body" tabindex="0" onkeydown="handleKeyToggle(event, 'card2')">
+          <span class="card-number">Priority 2</span>
+          <div class="card-header-text">
+            <h2 class="card-title" id="card2-title">Discipling People</h2>
+            <p class="card-teaser">Walking people toward deeper faith and intentional connection</p>
+          </div>
+          <span class="card-chevron" aria-hidden="true">&#8964;</span>
+        </div>
+        <div class="card-body" id="card2-body">
+
+          <div class="subsection" style="margin-top:18px;">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-green"></span>
+              <span class="subsection-label label-green">What's Working</span>
+            </div>
+            <div class="subsection-inner inner-green">
+              <ul>
+                <li>Relational matchmaking: pairing people who want to be discipled with someone suited for them, rather than using a program-first approach.</li>
+                <li>The servant team creates more face time with students; staff walk alongside people relationally, attending graduations and knowing families.</li>
+                <li>A women's fellowship is forming organically.</li>
+                <li>Smaller Sunday school classes function closer to a small group and enable real relational engagement.</li>
+                <li>A clear discipleship pathway is taking shape for adults: come consistently to the main gathering, get into a small group or Sunday school, then serve in some capacity. The adult small group ministry now has enough range to refer people with confidence.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-amber"></span>
+              <span class="subsection-label label-amber">Gaps</span>
+            </div>
+            <div class="subsection-inner inner-amber">
+              <ul>
+                <li>No formal discipleship pathway exists for college or young adults. It remains almost entirely ad hoc and referral-based.</li>
+                <li>One of the places people most often fall out is from a ministry team when they are over-serving, which can negatively affect marriages, families, or personal faith.</li>
+                <li>Some people sit in the congregation for years without getting genuinely connected. Attendance is not the same as belonging, and intentional follow-through is required to close the gap.</li>
+                <li>Larger class sizes in children's ministry create structural limits on relational discipleship.</li>
+                <li>Discipleship and leadership development are often conflated. Adding programs or serving roles develops ministry skills but is not the same as discipleship.</li>
+                <li>Boston culture: high-achieving people want to accelerate growth by adding more. Community life likely builds individual prayer life more than the reverse.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-blue"></span>
+              <span class="subsection-label label-blue">What Needs to Happen</span>
+            </div>
+            <div class="subsection-inner inner-blue">
+              <ul>
+                <li>Do not add new programs. Strengthen what exists and make it more effective.</li>
+                <li>Children's ministry: explore a video teaching plus small group discussion model to improve relational depth within larger class constraints.</li>
+                <li>For newer believers: prioritize consistent community first, before adding serving roles or programs.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- PRIORITY 3 ---- -->
+      <div class="priority-card" id="card3" role="region" aria-labelledby="card3-title">
+        <div class="card-header" onclick="toggleCard('card3')" aria-expanded="false" aria-controls="card3-body" tabindex="0" onkeydown="handleKeyToggle(event, 'card3')">
+          <span class="card-number">Priority 3</span>
+          <div class="card-header-text">
+            <h2 class="card-title" id="card3-title">Coordinated Outreach</h2>
+            <p class="card-teaser">Connecting programs across departments and extending reach outward</p>
+          </div>
+          <span class="card-chevron" aria-hidden="true">&#8964;</span>
+        </div>
+        <div class="card-body" id="card3-body">
+
+          <div class="subsection" style="margin-top:18px;">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-green"></span>
+              <span class="subsection-label label-green">What's Working</span>
+            </div>
+            <div class="subsection-inner inner-green">
+              <ul>
+                <li>A clear pipeline exists from Pioneer Discipleship to Friday night youth to Sunday. Relational, personal invitation consistently outperforms cold event-based outreach.</li>
+                <li>Alpha is a strong past example of meaningful inter-departmental coordination.</li>
+                <li>Sunday service is the main entry point for college and young adults, functioning as a central hub that connects people to the broader church.</li>
+                <li>Speaking at campus events has led to Sunday attendance, demonstrating that going where people are creates real pathways in.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-amber"></span>
+              <span class="subsection-label label-amber">Gaps</span>
+            </div>
+            <div class="subsection-inner inner-amber">
+              <ul>
+                <li>Most departments have not yet established clear inter-departmental pipelines. It is currently unclear which worship services graduates of the Chinese Youth Fellowship attend after completing that program. A program with no clear next step is a bridge to nowhere.</li>
+                <li>Intra-departmental pipelines within some ministries are also still developing.</li>
+                <li>"Bring your friend" events do not work well in the New England outreach context. Every gathering needs an evangelistic edge built in, not added on.</li>
+                <li>The transition from children's ministry to youth ministry presents significant challenges for non-Christian families.</li>
+                <li>Programs designed around competitive achievement can sometimes work against church connection.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-blue"></span>
+              <span class="subsection-label label-blue">What Needs to Happen</span>
+            </div>
+            <div class="subsection-inner inner-blue">
+              <ul>
+                <li>Map and address the gaps between programs and departments. Does your programming feed the next thing, or is it operating independently?</li>
+                <li>Outreach should be built into existing programs, not layered on as new initiatives.</li>
+                <li>For college and young adults: explore lower-barrier entry points such as campus small groups and social events that go where people are.</li>
+                <li>Recreational, non-competitive programming builds the kinds of relationships that competitive programming cannot.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- PRIORITY 4 (PENDING) ---- -->
+      <div class="priority-card card-pending" id="card4" role="region" aria-labelledby="card4-title">
+        <div class="card-header" onclick="toggleCard('card4')" aria-expanded="false" aria-controls="card4-body" tabindex="0" onkeydown="handleKeyToggle(event, 'card4')">
+          <span class="card-number">Priority 4</span>
+          <div class="card-header-text">
+            <h2 class="card-title" id="card4-title">Cultivating Belonging</h2>
+            <p class="card-teaser">Ensuring every person has somewhere they are being known</p>
+            <span class="badge badge-pending">To be discussed: June 9</span>
+          </div>
+          <span class="card-chevron" aria-hidden="true">&#8964;</span>
+        </div>
+        <div class="card-body" id="card4-body">
+
+          <div class="subsection" style="margin-top:18px;">
+            <div class="subsection-header">
+              <span class="subsection-pip pip-muted"></span>
+              <span class="subsection-label label-muted">Framing the Questions</span>
+            </div>
+            <div class="subsection-inner inner-muted">
+              <p style="margin-bottom:8px; font-size:0.85rem; color:var(--text-muted); font-style:italic;">This section reflects the framing brought to the group. The full diagnostic conversation will take place on June 9.</p>
+              <ul>
+                <li>If priorities 1 through 3 are functioning well, belonging tends to follow organically as a result. The question is whether the conditions for that are in place.</li>
+                <li>The diagnostic questions for this area: Does every person have somewhere they are being known? Are they building connections, not just accumulating attendance?</li>
+                <li>Who is not connected, and how do we make connection deliberate rather than leaving it to chance?</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /priority-grid -->
+  </section>
+
+  <!-- ==================== CROSS-CUTTING THEMES ==================== -->
+  <section class="themes-section" aria-label="Cross-Cutting Themes">
+    <p class="section-label">Cross-Cutting Themes</p>
+
+    <div class="themes-grid">
+
+      <div class="theme-card">
+        <h3 class="theme-card-title">Time scarcity is the system-level constraint</h3>
+        <p class="theme-card-body">Multiple staff independently noted they are stretched to capacity executing current responsibilities, with limited margin for development or strategic work. This is an organizational reality the governing structure needs to understand more fully. Even generous resourcing will not produce results if the people responsible are already at or over capacity.</p>
+      </div>
+
+      <div class="theme-card">
+        <h3 class="theme-card-title">Adding more is not the answer</h3>
+        <p class="theme-card-body">The closing framing from the meeting: "You should not have to create any new programs to achieve any of the four strategic outcomes. We should be able to make what exists more effective, or change it. Adding alone is not the way to go." The path forward is depth, not breadth.</p>
+      </div>
+
+      <div class="theme-card">
+        <h3 class="theme-card-title">Staffing and the leadership pipeline</h3>
+        <p class="theme-card-body">Hiring is not a substitute for a leadership pipeline, but strategic staffing can create the space for existing leaders to do development work they cannot currently reach. Filling the children's director and facilities openings, and providing operational support, would unlock capacity for vision-level ministry work.</p>
+      </div>
+
+      <div class="theme-card">
+        <h3 class="theme-card-title">Strategy requires room to think</h3>
+        <p class="theme-card-body">Strategic progress depends on staff having margin to reflect, plan, and develop others. The recurring request from staff was not more resources alone, but dedicated time and space to do the work that makes other work possible.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="page-footer">
+    <span>ESM Vision Strategy Diagnostic &nbsp;&middot;&nbsp; June 2, 2026</span>
+    <span>Boston Chinese Evangelical Church &nbsp;&middot;&nbsp; English Speaking Ministry</span>
+  </footer>
+
+</div><!-- /page-wrapper -->
+
+<script>
+  // =============================================
+  // CARD TOGGLE
+  // =============================================
+  function toggleCard(cardId) {
+    var card = document.getElementById(cardId);
+    var header = card.querySelector('.card-header');
+    var body = card.querySelector('.card-body');
+    var isExpanded = card.classList.contains('expanded');
+
+    if (isExpanded) {
+      card.classList.remove('expanded');
+      header.setAttribute('aria-expanded', 'false');
+    } else {
+      card.classList.add('expanded');
+      header.setAttribute('aria-expanded', 'true');
+    }
+
+    syncToggleAllButton();
+  }
+
+  function handleKeyToggle(event, cardId) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleCard(cardId);
+    }
+  }
+
+  // =============================================
+  // EXPAND ALL / COLLAPSE ALL
+  // =============================================
+  var allExpanded = false;
+
+  document.getElementById('toggleAllBtn').addEventListener('click', function() {
+    allExpanded = !allExpanded;
+    var cards = document.querySelectorAll('.priority-card');
+    cards.forEach(function(card) {
+      var header = card.querySelector('.card-header');
+      if (allExpanded) {
+        card.classList.add('expanded');
+        header.setAttribute('aria-expanded', 'true');
+      } else {
+        card.classList.remove('expanded');
+        header.setAttribute('aria-expanded', 'false');
+      }
+    });
+    updateToggleLabel();
+  });
+
+  function syncToggleAllButton() {
+    var cards = document.querySelectorAll('.priority-card');
+    var expandedCount = document.querySelectorAll('.priority-card.expanded').length;
+    allExpanded = (expandedCount === cards.length);
+    updateToggleLabel();
+  }
+
+  function updateToggleLabel() {
+    var btn = document.getElementById('toggleAllBtn');
+    btn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+    btn.setAttribute('aria-expanded', allExpanded ? 'true' : 'false');
+  }
+</script>
+
+</body>
+</html>
