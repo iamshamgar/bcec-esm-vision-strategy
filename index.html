@@ -461,6 +461,354 @@
     }
 
     /* =============================================
+       PROPOSED ENGAGEMENT FRAMEWORK
+       ============================================= */
+    .framework-section {
+      margin-bottom: 48px;
+    }
+
+    .framework-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .framework-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .framework-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .framework-card:nth-child(1),
+    .framework-card:nth-child(4) {
+      border-top: 3px solid var(--teal);
+    }
+
+    .framework-card:nth-child(2),
+    .framework-card:nth-child(3) {
+      border-top: 3px solid var(--amber);
+    }
+
+    .framework-card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .framework-card-latin {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .framework-card-mapping {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border-top: 1px solid var(--border);
+    }
+
+    .framework-card:nth-child(2) .framework-card-mapping,
+    .framework-card:nth-child(3) .framework-card-mapping {
+      color: var(--amber);
+    }
+
+    .framework-note {
+      font-size: 0.875rem;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+    }
+
+    /* =============================================
+       WHAT'S NEXT: BUILDING THE STRATEGY
+       ============================================= */
+    .strategy-section {
+      margin-bottom: 48px;
+    }
+
+    /* Mission banner */
+    .mission-banner {
+      background: var(--teal-light);
+      border: 1px solid #b8d8d8;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .mission-banner-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .mission-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--teal);
+      line-height: 1.4;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .mission-context {
+      font-size: 0.875rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Journey Wheel (2x2 grid) */
+    .journey-wheel-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .journey-wheel-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .journey-wheel-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .journey-wheel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 50%;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: var(--shadow-md);
+      border: 3px solid var(--surface);
+    }
+
+    .journey-quadrant {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .journey-quadrant::after {
+      content: '';
+      position: absolute;
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Top-left: Worship (teal) */
+    .quadrant-worship {
+      background: var(--teal);
+      color: #ffffff;
+      border-radius: 50% 0 0 0;
+    }
+
+    /* Top-right: Community (amber) */
+    .quadrant-community {
+      background: var(--amber);
+      color: #ffffff;
+      border-radius: 0 50% 0 0;
+    }
+
+    /* Bottom-left: Discipleship (green) */
+    .quadrant-discipleship {
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 0 0 0 50%;
+    }
+
+    /* Bottom-right: Outreach (blue) */
+    .quadrant-outreach {
+      background: var(--blue);
+      color: #ffffff;
+      border-radius: 0 0 50% 0;
+    }
+
+    .quadrant-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .quadrant-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Center circle overlay */
+    .journey-wheel-container {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .journey-center-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--surface);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .journey-wheel-note {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .journey-wheel {
+        max-width: 320px;
+      }
+      .journey-wheel-container {
+        max-width: 320px;
+      }
+      .journey-center-label {
+        width: 72px;
+        height: 72px;
+        font-size: 0.62rem;
+      }
+      .quadrant-name {
+        font-size: 0.88rem;
+      }
+      .quadrant-sub {
+        font-size: 0.68rem;
+      }
+    }
+
+    /* Spiritual Outcomes card */
+    .outcomes-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .outcomes-card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .outcomes-card-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .outcomes-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: outcome;
+    }
+
+    .outcomes-list li {
+      counter-increment: outcome;
+      padding: 10px 14px 10px 44px;
+      position: relative;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .outcomes-list li:last-child {
+      border-bottom: none;
+    }
+
+    .outcomes-list li::before {
+      content: counter(outcome);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Next step callout */
+    .next-step-callout {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-s-border);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 18px;
+      font-size: 0.875rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .next-step-callout strong {
+      color: var(--amber-status);
+      font-weight: 600;
+    }
+
+    /* =============================================
        FOOTER
        ============================================= */
     .page-footer {
@@ -518,6 +866,45 @@
 
       .header-context {
         border-left: 2px solid var(--teal);
+      }
+
+      .strategy-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .journey-wheel {
+        box-shadow: none;
+        border: 2px solid #ccc;
+        max-width: 400px;
+      }
+
+      .journey-wheel-container {
+        max-width: 400px;
+      }
+
+      .journey-center-label {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+
+      .mission-banner {
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .outcomes-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .next-step-callout {
+        border-left: 2px solid var(--amber);
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .page-footer {
@@ -825,6 +1212,109 @@
       </div>
 
     </div>
+  </section>
+
+  <!-- ==================== PROPOSED ENGAGEMENT FRAMEWORK ==================== -->
+  <section class="framework-section" aria-label="Proposed Engagement Framework">
+    <p class="section-label">Proposed Engagement Framework</p>
+
+    <div class="framework-grid">
+
+      <div class="framework-card">
+        <p class="framework-card-name">Word of God</p>
+        <p class="framework-card-latin">(Verbum Dei)</p>
+        <p class="framework-card-mapping">Discipling People</p>
+      </div>
+
+      <div class="framework-card">
+        <p class="framework-card-name">People of God</p>
+        <p class="framework-card-latin">(Populus Dei)</p>
+        <p class="framework-card-mapping">Cultivating Belonging</p>
+      </div>
+
+      <div class="framework-card">
+        <p class="framework-card-name">Spirit of God</p>
+        <p class="framework-card-latin">(Spiritus Dei)</p>
+        <p class="framework-card-mapping">Raising Up Leaders</p>
+      </div>
+
+      <div class="framework-card">
+        <p class="framework-card-name">Mission of God</p>
+        <p class="framework-card-latin">(Missio Dei)</p>
+        <p class="framework-card-mapping">Coordinated Outreach</p>
+      </div>
+
+    </div>
+
+    <div class="framework-note">
+      This four-part framework is ESM's proposed theological contribution to the churchwide Vision Frame engagement strategy being developed with Auxano consultant Jim Randall. The structure is non-linear and circular: any of the four can serve as an entry point, and all four are mutually reinforcing rather than sequential. Each quadrant is anchored in who God is and what God does, not in what programs the church offers. The next milestone is a July 7, 2026 Zoom with Jim Randall, where the staff will bring a working visual of the engagement strategy for review.
+    </div>
+
+  </section>
+
+  <!-- ==================== WHAT'S NEXT: BUILDING THE STRATEGY ==================== -->
+  <section class="strategy-section" aria-label="What's Next: Building the Strategy">
+    <p class="section-label">What's Next: Building the Strategy</p>
+
+    <!-- Part 1: Vision Frame connection -->
+    <div class="mission-banner">
+      <p class="mission-banner-label">BCEC Mission</p>
+      <p class="mission-text">"Welcoming sojourners of every generation home to be loved and to love like Jesus."</p>
+      <p class="mission-context">
+        This diagnostic feeds into the churchwide <strong style="color:var(--teal); font-weight:600;">Journey Vision 2030</strong> process, a Vision Frame engagement led by Jim Randall (Auxano consulting). The next phase translates diagnostic findings into two framework deliverables: an <strong style="color:var(--teal); font-weight:600;">Engagement Strategy</strong> (a working visual of how ESM moves people) and <strong style="color:var(--teal); font-weight:600;">Spiritual Outcomes</strong> (formation markers grounded in scripture). Both are strawman drafts below, ready for staff refinement.
+      </p>
+    </div>
+
+    <!-- Part 2: Journey Wheel -->
+    <div class="journey-wheel-wrapper">
+      <h3 class="journey-wheel-title">Engagement Strategy: The Journey Wheel</h3>
+      <p class="journey-wheel-subtitle">A four-quadrant framework for how ESM moves people toward maturity. Each quadrant pairs a ministry focus with an active expression.</p>
+
+      <div class="journey-wheel-container">
+        <div class="journey-wheel">
+          <div class="journey-quadrant quadrant-worship">
+            <span class="quadrant-name">Worship</span>
+            <span class="quadrant-sub">Corporate &amp; Personal</span>
+          </div>
+          <div class="journey-quadrant quadrant-community">
+            <span class="quadrant-name">Community</span>
+            <span class="quadrant-sub">Connect &amp; Care</span>
+          </div>
+          <div class="journey-quadrant quadrant-discipleship">
+            <span class="quadrant-name">Discipleship</span>
+            <span class="quadrant-sub">Learn &amp; Live</span>
+          </div>
+          <div class="journey-quadrant quadrant-outreach">
+            <span class="quadrant-name">Outreach</span>
+            <span class="quadrant-sub">Show &amp; Tell</span>
+          </div>
+        </div>
+        <div class="journey-center-label">The<br>Journey</div>
+      </div>
+
+      <p class="journey-wheel-note">Current strawman for staff discussion and refinement</p>
+    </div>
+
+    <!-- Part 3: Spiritual Outcomes -->
+    <div class="outcomes-card">
+      <h3 class="outcomes-card-title">Spiritual Outcomes: Formation Markers</h3>
+      <p class="outcomes-card-subtitle">Seven questions that describe what spiritual formation looks like in the life of a person at BCEC. These are not program metrics; they are markers of the kind of person our ministry is shaping.</p>
+      <ol class="outcomes-list">
+        <li>How are you encountering God?</li>
+        <li>How are you growing in the Word?</li>
+        <li>How are you being made new?</li>
+        <li>How are you yielding to the Spirit?</li>
+        <li>How are you living your purpose?</li>
+        <li>How are you being salt &amp; light?</li>
+        <li>How are you loving like Jesus?</li>
+      </ol>
+    </div>
+
+    <!-- Part 4: Next step callout -->
+    <div class="next-step-callout">
+      <strong>Next step:</strong> Staff discussion to translate diagnostic findings into the engagement strategy visual and spiritual outcomes. Deliverable due for the July 7 Vision Team Zoom with Jim Randall.
+    </div>
+
   </section>
 
   <!-- ==================== FOOTER ==================== -->
